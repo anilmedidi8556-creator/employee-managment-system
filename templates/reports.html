@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Reports | EMS{% endblock %}
+{% block page_title %}Reports{% endblock %}
+{% block content %}
+<section class="content-grid two-col">
+  <article class="panel">
+    <div class="panel-head"><h2>Employees by Department</h2></div>
+    <div class="summary-list">
+      {% for department, count in department_stats %}
+      <div class="summary-row"><span>{{ department }}</span><strong>{{ count }}</strong></div>
+      {% endfor %}
+    </div>
+  </article>
+  <article class="panel">
+    <div class="panel-head"><h2>Leave Status Summary</h2></div>
+    <div class="summary-list">
+      {% for status, count in leave_stats %}
+      <div class="summary-row"><span>{{ status }}</span><strong>{{ count }}</strong></div>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+{% endblock %}

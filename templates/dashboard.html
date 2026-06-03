@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | EMS{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<section class="stats-grid">
+  <article class="stat-card"><span>Total Employees</span><strong>{{ total_employees }}</strong></article>
+  <article class="stat-card"><span>Active Employees</span><strong>{{ active_employees }}</strong></article>
+  <article class="stat-card"><span>Departments</span><strong>{{ departments }}</strong></article>
+  <article class="stat-card"><span>Pending Leaves</span><strong>{{ pending_leaves }}</strong></article>
+</section>
+
+<section class="content-grid two-col">
+  <article class="panel">
+    <div class="panel-head"><h2>Recent Employees</h2><a class="btn btn-secondary" href="{{ url_for('employees') }}">View all</a></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Code</th><th>Name</th><th>Department</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for employee in recent_employees %}
+          <tr>
+            <td>{{ employee.employee_code }}</td>
+            <td>{{ employee.full_name }}</td>
+            <td>{{ employee.department.name }}</td>
+            <td><span class="badge {{ employee.status|lower }}">{{ employee.status }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+  <article class="panel">
+    <div class="panel-head"><h2>Attendance Summary</h2></div>
+    <div class="summary-list">
+      {% for label, value in attendance_summary %}
+      <div class="summary-row"><span>{{ label }}</span><strong>{{ value }}</strong></div>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2>Recent Leave Requests</h2><a class="btn btn-secondary" href="{{ url_for('leaves') }}">Manage leaves</a></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Employee</th><th>Type</th><th>Dates</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for leave in recent_leaves %}
+        <tr>
+          <td>{{ leave.employee.full_name }}</td>
+          <td>{{ leave.leave_type }}</td>
+          <td>{{ leave.start_date }} to {{ leave.end_date }}</td>
+          <td><span class="badge {{ leave.status|lower }}">{{ leave.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

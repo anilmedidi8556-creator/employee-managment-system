@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Leaves | EMS{% endblock %}
+{% block page_title %}Leave Management{% endblock %}
+{% block content %}
+<section class="content-grid two-col">
+  <article class="panel form-panel">
+    <h2>Create Leave Request</h2>
+    <form method="POST" class="form-grid">
+      <label>Employee
+        <select name="employee_id" required>
+          {% for employee in employees %}
+          <option value="{{ employee.id }}">{{ employee.full_name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Leave Type
+        <select name="leave_type">
+          <option>Casual Leave</option>
+          <option>Sick Leave</option>
+          <option>Earned Leave</option>
+          <option>Work From Home</option>
+        </select>
+      </label>
+      <label>Start Date<input type="date" name="start_date" required></label>
+      <label>End Date<input type="date" name="end_date" required></label>
+      <label class="full-span">Reason<textarea name="reason" rows="4" required></textarea></label>
+      <label>Status
+        <select name="status">
+          <option>Pending</option>
+          <option>Approved</option>
+          <option>Rejected</option>
+        </select>
+      </label>
+      <div class="form-actions"><button type="submit" class="btn btn-primary">Save request</button></div>
+    </form>
+  </article>
+  <article class="panel">
+    <div class="panel-head"><h2>All Leave Requests</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Employee</th><th>Type</th><th>Period</th><th>Reason</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for leave in leaves %}
+          <tr>
+            <td>{{ leave.employee.full_name }}</td>
+            <td>{{ leave.leave_type }}</td>
+            <td>{{ leave.start_date }} to {{ leave.end_date }}</td>
+            <td>{{ leave.reason }}</td>
+            <td><span class="badge {{ leave.status|lower }}">{{ leave.status }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Employees | EMS{% endblock %}
+{% block page_title %}Employees{% endblock %}
+{% block content %}
+<section class="panel">
+  <form method="GET" class="filters">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search by name, code, or email">
+    <select name="department">
+      <option value="">All departments</option>
+      {% for department in departments %}
+      <option value="{{ department.id }}" {% if selected_department == department.id|string %}selected{% endif %}>{{ department.name }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-secondary">Filter</button>
+    <a href="{{ url_for('add_employee') }}" class="btn btn-primary">Add employee</a>
+  </form>
+</section>
+<section class="panel">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th><th>Name</th><th>Email</th><th>Phone</th><th>Department</th><th>Role</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for employee in employees %}
+        <tr>
+          <td>{{ employee.employee_code }}</td>
+          <td>{{ employee.full_name }}</td>
+          <td>{{ employee.email }}</td>
+          <td>{{ employee.phone }}</td>
+          <td>{{ employee.department.name }}</td>
+          <td>{{ employee.role }}</td>
+          <td><span class="badge {{ employee.status|lower }}">{{ employee.status }}</span></td>
+          <td class="actions">
+            <a class="btn btn-secondary small" href="{{ url_for('edit_employee', employee_id=employee.id) }}">Edit</a>
+            <form method="POST" action="{{ url_for('delete_employee', employee_id=employee.id) }}" onsubmit="return confirm('Delete this employee?');">
+              <button type="submit" class="btn btn-danger small">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8">No employees found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Login | EMS{% endblock %}
+{% block auth_content %}
+<div class="auth-page">
+  <form method="POST" class="auth-card">
+    <div class="auth-logo">EMS</div>
+    <h1>Welcome back</h1>
+    <p>Login to access the employee management dashboard.</p>
+    <label>Username
+      <input type="text" name="username" placeholder="admin" required>
+    </label>
+    <label>Password
+      <input type="password" name="password" placeholder="admin123" required>
+    </label>
+    <button type="submit" class="btn btn-primary">Login</button>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack compact">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    <div class="demo-box">
+      <strong>Demo credentials</strong>
+      <span>Username: admin</span>
+      <span>Password: admin123</span>
+    </div>
+  </form>
+</div>
+{% endblock %}

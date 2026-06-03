@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Edit' if employee else 'Add' }} Employee | EMS{% endblock %}
+{% block page_title %}{{ 'Edit' if employee else 'Add' }} Employee{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+  <form method="POST" class="form-grid">
+    <label>Employee Code<input type="text" name="employee_code" value="{{ employee.employee_code if employee else '' }}" required></label>
+    <label>Full Name<input type="text" name="full_name" value="{{ employee.full_name if employee else '' }}" required></label>
+    <label>Email<input type="email" name="email" value="{{ employee.email if employee else '' }}" required></label>
+    <label>Phone<input type="text" name="phone" value="{{ employee.phone if employee else '' }}"></label>
+    <label>Role<input type="text" name="role" value="{{ employee.role if employee else '' }}" required></label>
+    <label>Salary<input type="number" step="0.01" name="salary" value="{{ employee.salary if employee else '' }}"></label>
+    <label>Join Date<input type="date" name="join_date" value="{{ employee.join_date if employee else '' }}" required></label>
+    <label>Status
+      <select name="status">
+        {% for status in ['Active', 'Inactive', 'On Leave'] %}
+        <option value="{{ status }}" {% if employee and employee.status == status %}selected{% endif %}>{{ status }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Department
+      <select name="department_id" required>
+        {% for department in departments %}
+        <option value="{{ department.id }}" {% if employee and employee.department_id == department.id %}selected{% endif %}>{{ department.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Save employee</button>
+      <a href="{{ url_for('employees') }}" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
